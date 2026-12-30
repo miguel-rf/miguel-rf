@@ -1,78 +1,60 @@
-<div align="center">
+<a href="https://github.com/miguel-rf/aegispay-api/blob/ed06031f4d88d79e0679b84e5337070fb1dd7868/scripts/git-hooks/pre-commit#L31-L39">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/banner-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/banner-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <img src="assets/banner-light.svg" alt="I build pipelines that fail closed. A pipe runs from commit to release through three valves: tests, vulnerabilities and secrets. The config of the secrets scan is broken, so its valve stays shut and nothing reaches the release.">
+  </picture>
+</a>
 
-# Miguel · `miguel-rf`
+I'm Miguel. I work on DevSecOps and cloud security, mostly in Go, Python and Terraform. I design for the day a control breaks: the scanner that can't start, the API check someone forgot, the stolen backup credential. Each drawing on this page links to the code or test behind it.
 
-### DevSecOps · Cloud Security · Application & Supply Chain Security
+## AegisPay
 
-[![Focus](https://img.shields.io/badge/Focus-DevSecOps%20%26%20Cloud%20Security-0A66C2?style=flat-square)](#flagship-ecosystem--aegispay)
-[![Languages](https://img.shields.io/badge/Code-Go%20%7C%20Python%20%7C%20Terraform%20%7C%20SQL-00ADD8?style=flat-square)](#core-stack)
-[![Cloud](https://img.shields.io/badge/Cloud-Azure%20%7C%20AWS%20%7C%20Kubernetes-2496ED?style=flat-square)](#core-stack)
-[![Compliance](https://img.shields.io/badge/EU%20Compliance-DORA%20%7C%20CRA%20%7C%20RTS%202024%2F1774-2EA043?style=flat-square)](https://github.com/miguel-rf/aegispay-devsecops-hub/blob/main/docs/adr/ADR-001-regulatory-scope-dora-cra-nis2-ens.md)
+A fictional payment company in Spain that I'm building as a security lab, with synthetic data. I use it to work out what DORA and the Cyber Resilience Act mean for real code.
 
-Building **fail-closed security pipelines**, **least-privilege cloud infrastructure**, and **verifiable software supply chains** — backed by reproducible tests and measurable CI evidence rather than unverified claims.
+<a href="https://github.com/miguel-rf/aegispay-api/blob/ed06031f4d88d79e0679b84e5337070fb1dd7868/internal/ledger/postgres_integration_test.go#L149-L180">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/aegispay-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/aegispay-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/aegispay-dark.svg">
+    <img src="assets/aegispay-light.svg" alt="A payment from someone else's account meets two valves in a row. If the API check ever fails, PostgreSQL still refuses, and nothing reaches the ledger.">
+  </picture>
+</a>
 
-</div>
+- [**aegispay-api**](https://github.com/miguel-rf/aegispay-api) [![CI status of aegispay-api](https://img.shields.io/github/actions/workflow/status/miguel-rf/aegispay-api/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/miguel-rf/aegispay-api/actions/workflows/ci.yml)<br>
+  Payments API, command-line client and SDK in Go, on PostgreSQL 17 with a double-entry ledger. A retried payment is charged once, and the API's own database role can't edit or delete a payment.
+- [**aegispay-devsecops-hub**](https://github.com/miguel-rf/aegispay-devsecops-hub)<br>
+  The reasoning, in Spanish: a [STRIDE threat model](https://github.com/miguel-rf/aegispay-devsecops-hub/blob/main/docs/threat-model/STRIDE.md), [decision records](https://github.com/miguel-rf/aegispay-devsecops-hub/tree/main/docs/adr), and an [evidence board](https://github.com/miguel-rf/aegispay-devsecops-hub#4-panel-de-verificaci%C3%B3n-y-evidencias-medibles) where a result only goes up once a CI run backs it.
 
----
+Next up are reusable CI pipelines and a policy engine in Go, then the Kubernetes and Azure platforms.
 
-## Flagship Ecosystem · AegisPay
+## Backups built to survive ransomware
 
-[**AegisPay**](https://github.com/miguel-rf/aegispay-devsecops-hub) is a multi-repository DevSecOps engineering lab modeling an EU-regulated B2B payments platform (**DORA / RTS 2024/1774**) with a commercial merchant CLI/SDK (**EU Cyber Resilience Act**). Every security control is backed by automated tests, threat modeling (**STRIDE**), and formal Architecture Decision Records (**ADRs**).
+<a href="https://github.com/miguel-rf/secure-cloud-vault/blob/a6a76e529c6c21b5297723f0a64ac73eb2328724/iam.tf#L30-L54">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/backup-mobile-dark.svg">
+    <source media="(max-width: 600px)" srcset="assets/backup-mobile-light.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/backup-dark.svg">
+    <img src="assets/backup-light.svg" alt="An encrypted backup flows one way into an S3 vault with Object Lock on. The backup role can only add. A separate restore role can only read.">
+  </picture>
+</a>
 
-```mermaid
-flowchart LR
-    HUB["0. aegispay-devsecops-hub\nSTRIDE · ADRs · Verified Evidence"]
-    API["1. aegispay-api (Go + PG17)\nACID Ledger · RLS · Anti-BOLA\nDistroless · Betterleaks v2"]
-    PIPE["2. aegispay-golden-pipelines\nSHA-Pinned CI · SAST · Trivy · Attest"]
-    AZ["3. aegispay-cloud-azure\nTerraform · OIDC · Azure Policy · Python"]
-    K8S["4. aegispay-k8s-platform\nArgoCD · Kyverno · Vault · Falco"]
-    ENG["5. aegispay-sec-engine (Go)\nASPM Gate · OSV/KEV/EPSS · DORA/CRA"]
+- [**hardened-backup-agent**](https://github.com/miguel-rf/hardened-backup-agent) [![CI status of hardened-backup-agent](https://img.shields.io/github/actions/workflow/status/miguel-rf/hardened-backup-agent/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/miguel-rf/hardened-backup-agent/actions/workflows/ci.yml)<br>
+  Python command-line tool. It encrypts with AES-256-GCM before anything is uploaded. On restore it checks integrity first, and it rejects archives that try to write outside the target folder.
+- [**secure-cloud-vault**](https://github.com/miguel-rf/secure-cloud-vault) [![CI status of secure-cloud-vault](https://img.shields.io/github/actions/workflow/status/miguel-rf/secure-cloud-vault/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/miguel-rf/secure-cloud-vault/actions/workflows/ci.yml)<br>
+  Terraform for the AWS side: S3 Object Lock, a dedicated KMS key, TLS-only access and no static access keys.
 
-    HUB -.->|Governance & Threat Model| API
-    API -->|Reusable Pipelines| PIPE
-    PIPE -->|Policy Gate| ENG
-    PIPE -->|Signed Image + GitOps PR| K8S
-    AZ -->|OIDC · Key Vault · AKS| K8S
-    K8S -->|Runtime & Cron Watch| ENG
-```
+## Kiroku
 
-| # | Repository | Stack & Controls | Status |
-| :-: | :--- | :--- | :---: |
-| **0** | [**`aegispay-devsecops-hub`**](https://github.com/miguel-rf/aegispay-devsecops-hub) | Architecture Blueprint, [STRIDE Threat Model](https://github.com/miguel-rf/aegispay-devsecops-hub/blob/main/docs/threat-model/STRIDE.md), [DORA/CRA/NIS2/ENS ADR](https://github.com/miguel-rf/aegispay-devsecops-hub/blob/main/docs/adr/ADR-001-regulatory-scope-dora-cra-nis2-ens.md) & Verified Evidence Board | 🟢 Active |
-| **1** | [**`aegispay-api`**](https://github.com/miguel-rf/aegispay-api) | **Go 1.27** + **PostgreSQL 17**: Double-entry ACID ledger, idempotency (`exit 3` CLI), composite tenant FKs, RLS & column-level grants (`aegispay_app`), per-merchant rate limiting, `govulncheck`, Betterleaks v2, `distroless/static-debian13:nonroot`, protected `main` (`enforce_admins=true`) | 🟢 Verified in CI |
-| **2** | `aegispay-golden-pipelines` | Reusable GitHub Actions workflows, `harden-runner`, Semgrep, Trivy JSON, Cosign & `actions/attest` | 🗺️ Next up |
-| **3** | `aegispay-cloud-azure` | Terraform/OpenTofu, Entra ID OIDC, Azure Policy `Deny`, Python Event Grid auto-remediation | 🗺️ Planned |
-| **4** | `aegispay-k8s-platform` | ArgoCD GitOps, Kyverno 1.20 `ImageValidatingPolicy`, Vault Injector, Falco eBPF, DR RTO/RPO | 🗺️ Planned |
-| **5** | `aegispay-sec-engine` | Custom Go ASPM engine (`gate`, `watch`, `assess`, `report`) with reachability & DORA/CRA drafts | 🗺️ Next up |
+An [Android app](https://github.com/miguel-rf/Kiroku) for following manga series and keeping reading lists, in Kotlin and Jetpack Compose. It has no ads or trackers, never saves your password, and is [ready to install](https://github.com/miguel-rf/Kiroku/releases/latest). [![CI status of Kiroku](https://img.shields.io/github/actions/workflow/status/miguel-rf/Kiroku/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/miguel-rf/Kiroku/actions/workflows/ci.yml)
 
----
+## What I work with
 
-## Cloud Security, Backup & Cryptography Projects
-
-| Project | Stack | Security Highlights |
-| :--- | :--- | :--- |
-| [**`hardened-backup-agent`**](https://github.com/miguel-rf/hardened-backup-agent) | **Python 3.12**, `cryptography`, `boto3` | Client-side **AES-256-GCM** (`HBA2` + AAD binding), atomic `0600` keygen (no overwrite), **anti-Tar-Slip (`CWE-22`)** extraction with `filter="data"`, SHA-256 verification, S3 pagination & KMS support. Verified in CI with `ruff`, `mypy --strict`, **Bandit SAST**, and `pytest`. |
-| [**`secure-cloud-vault`**](https://github.com/miguel-rf/secure-cloud-vault) | **Terraform**, **AWS** (S3, KMS, IAM) | Ransomware-resistant AWS backup vault companion: **S3 Object Lock** (WORM), Customer-Managed **KMS CMK** with rotation, TLS-only & KMS-only bucket policies, dedicated access-log bucket, and **split write-only / read-only IAM roles** (zero static access keys in state). Verified in CI with `terraform validate` & **Trivy IaC**. |
-| [**`xaes`**](https://github.com/miguel-rf/xaes) | **Python** | CLI utility implementing OpenSSL `enc`-compatible AES-128-CBC encryption and decryption. |
-
-> *Other engineering work:* [**`Kiroku`**](https://github.com/miguel-rf/Kiroku) — Android app built with Kotlin, Jetpack Compose, and Material 3.
-
----
-
-## Core Stack
-
-| Domain | Technologies & Practices |
-| :--- | :--- |
-| **Languages** | Go, Python, SQL (PostgreSQL), HCL (Terraform), Bash |
-| **CI/CD & Supply Chain** | GitHub Actions (SHA-pinned, least-privilege tokens), Dependabot, `govulncheck`, Betterleaks v2, Bandit, Trivy |
-| **Cloud & IaC** | Microsoft Azure, AWS (S3, KMS, IAM, STS), Terraform, Docker (`distroless`, rootless, read-only FS) |
-| **AppSec & Data Security** | STRIDE Threat Modeling, OWASP API Top 10 (Anti-BOLA, Fairness/DoS), PostgreSQL RLS & Least-Privilege Roles, AES-256-GCM |
-| **Governance & EU Frameworks** | DORA & RTS 2024/1774, EU Cyber Resilience Act (CRA), NIS2, ENS (reference), Private Vulnerability Reporting (CVD) |
-
----
-
-## Security Engineering Principles
-
-* **Fail-Closed by Default:** Broken scanner configs, invalid JWTs, missing signatures, or unverified archives block execution instead of degrading silently.
-* **Defense in Depth & Least Privilege:** Application checks are reinforced at the database layer (composite FKs, column-level grants, RLS) and IAM layer (split write-only / read-only roles, zero static credentials).
-* **Measurable Evidence Over Claims:** Every control documented in my repositories links directly to reproducible tests and passing CI runs.
+<table>
+  <tr><td><b>Languages</b></td><td>Go, Python, SQL, Terraform (HCL), Kotlin, Bash</td></tr>
+  <tr><td><b>CI and supply chain</b></td><td>GitHub Actions, Dependabot, govulncheck, Betterleaks, Trivy, Bandit</td></tr>
+  <tr><td><b>Cloud and infrastructure</b></td><td>AWS, Azure, Docker</td></tr>
+  <tr><td><b>Application and data security</b></td><td>STRIDE, OWASP API Top 10, PostgreSQL row-level security, AES-256-GCM</td></tr>
+  <tr><td><b>EU regulation</b></td><td>DORA, Cyber Resilience Act, NIS2, ENS</td></tr>
+</table>
