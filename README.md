@@ -1,8 +1,9 @@
 <a href="https://github.com/miguel-rf/aegispay-api/blob/ed06031f4d88d79e0679b84e5337070fb1dd7868/scripts/git-hooks/pre-commit#L31-L39">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/banner-mobile-dark.svg">
+    <source media="(min-width: 601px) and (prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-mobile-dark.svg">
     <source media="(max-width: 600px)" srcset="assets/banner-mobile-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
     <img src="assets/banner-light.svg" alt="I build pipelines that fail closed. A pipe runs from commit to release through three valves: tests, vulnerabilities and secrets. The config of the secrets scan is broken, so its valve stays shut and nothing reaches the release.">
   </picture>
 </a>
@@ -15,9 +16,10 @@ A fictional payment company in Spain that I'm building as a security lab, with s
 
 <a href="https://github.com/miguel-rf/aegispay-api/blob/ed06031f4d88d79e0679b84e5337070fb1dd7868/internal/ledger/postgres_integration_test.go#L149-L180">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/aegispay-mobile-dark.svg">
+    <source media="(min-width: 601px) and (prefers-color-scheme: light)" srcset="assets/aegispay-light.svg">
+    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="assets/aegispay-dark.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/aegispay-mobile-dark.svg">
     <source media="(max-width: 600px)" srcset="assets/aegispay-mobile-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/aegispay-dark.svg">
     <img src="assets/aegispay-light.svg" alt="A payment from someone else's account meets two valves in a row. If the API check ever fails, PostgreSQL still refuses, and nothing reaches the ledger.">
   </picture>
 </a>
@@ -33,9 +35,10 @@ Next up are reusable CI pipelines and a policy engine in Go, then the Kubernetes
 
 <a href="https://github.com/miguel-rf/secure-cloud-vault/blob/a6a76e529c6c21b5297723f0a64ac73eb2328724/iam.tf#L30-L54">
   <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/backup-mobile-dark.svg">
+    <source media="(min-width: 601px) and (prefers-color-scheme: light)" srcset="assets/backup-light.svg">
+    <source media="(min-width: 601px) and (prefers-color-scheme: dark)" srcset="assets/backup-dark.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/backup-mobile-dark.svg">
     <source media="(max-width: 600px)" srcset="assets/backup-mobile-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/backup-dark.svg">
     <img src="assets/backup-light.svg" alt="An encrypted backup flows one way into an S3 vault with Object Lock on. The backup role can only add. A separate restore role can only read.">
   </picture>
 </a>
